@@ -25,6 +25,7 @@ jobs:
       contents: write
       pull-requests: write
       checks: write
+      id-token: write # signs the job in to the hosted turbo cache
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -33,7 +34,7 @@ jobs:
           fetch-depth: 0
       - name: Setup Runtime
         id: runtime
-        uses: savvy-web/silk-runtime-action@v1
+        uses: savvy-web/silk-runtime-action@v2
         with:
           ignore-scripts: true
       - name: Update Config Dependencies
@@ -51,10 +52,9 @@ jobs:
           config-dependencies: |
             @savvy-web/pnpm-plugin-silk
             @effected/pnpm-plugin-effected
+            @vitest-agent/pnpm-plugin-vitest-agent
+            @tsdoctor/pnpm-plugin-tsdoctor
           dependencies: |
-            @savvy-web/*
-            @vitest-agent/*
-            @effected/*
             @okfit/*
           run: |
             pnpm savvy init
