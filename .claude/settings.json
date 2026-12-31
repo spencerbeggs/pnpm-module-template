@@ -5,7 +5,7 @@
 	},
 	"enabledPlugins": {
 		"effected@spencerbeggs": true,
-		"okfit@spencerbeggs": true,
+		"okfit@okfit": true,
 		"silk@savvy-web-systems": true,
 		"vitest-agent@spencerbeggs": true
 	}
